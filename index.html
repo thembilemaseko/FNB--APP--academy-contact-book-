@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="fetchContacts()">
+    <div id="table">Contacts loading...</div>
+    <button id="refresh" type="button">Refresh</button>
+    <button id="addContact" type="button">Add Contact</button>
+
+    <script src="config.js"></script>
+
+    <script>
+        document.getElementById("addContact").addEventListener('click', addContact);
+        document.getElementById("refresh").addEventListener('click', fetchContacts);
+
+        function fetchContacts() {
+            fetch(rootPath + "controller/get-contacts/")
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    let output = "<table>";
+                    for (let a in data) {
+                        output += "<tr>";
+                        output += "<td><img src='" + rootPath + "controller/uploads/" + data[a].avatar + "' width='40' /></td>";
+                        output += "<td>" + data[a].firstname + "</td>";
+                        output += "<td>" + data[a].lastname + "</td>";
+                        output += "</tr>";
+                    }
+                    output += "</table>";
+                    document.getElementById("table").innerHTML = output;
+                });
+        }
+
+        function addContact() {
+            window.open("add-contacts.html", "_self");
+        }
+    </script>
+</body>
+</html>
